@@ -2,6 +2,13 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Redirect vecchi collegamenti WordPress - 22/11/2026
+RewriteRule ^chi-siamo/?$ https://tourneurs.it/#chi-siamo [R=301,L,NE,NC]
+RewriteRule ^notizie/?$ https://tourneurs.it/news [R=301,L,NC]
+RewriteRule ^download/?$ https://tourneurs.it/dispense [R=301,L,NC]
+RewriteRule ^vita-sociale/?$ https://tourneurs.it/#attivita [R=301,L,NE,NC]
+RewriteRule ^galleria/$ https://tourneurs.it/galleria [R=301,L,NC]
+
 # SEO 18-11-2026 - Recupero vecchio URL concorso
 RewriteRule ^notizie/concorso-di-tornitura-torni-amo-il-legno-2026-iscriviti/?$ https://tourneurs.it/concorso [R=301,L,NC]
 
