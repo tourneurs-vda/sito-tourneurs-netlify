@@ -3,18 +3,6 @@
     {
       "author": "Emil",
       "published": true,
-      "slug": "concorso-2026",
-      "title": "Concorso 2026: preparazione della nuova edizione",
-      "date": "2026-05-03",
-      "category": "Concorso",
-      "summary": "Prime informazioni e aggiornamenti dedicati all’edizione 2026 del concorso “Torni-amo il legno”.",
-      "cover": "/assets/img/brand/logo-concorso-torniamo.jpg",
-      "cover_alt": "Logo del concorso Torni-amo il legno",
-      "body": "**Aggiornamento del 10 novembre 2026:** l’undicesima edizione si è svolta domenica 11 ottobre 2026 a Pont-Saint-Martin. Le informazioni qui sotto descrivono la preparazione annunciata il 3 maggio 2026.\n\nL’associazione sta lavorando all’organizzazione della nuova edizione del concorso dedicato alla tornitura del legno.\n\n## Obiettivi dell’edizione 2026\n\n- Valorizzare la lavorazione del legno\n- Coinvolgere nuovi partecipanti\n- Rafforzare la comunità degli appassionati\n\nL’edizione si terrà a ottobre a Pont-Saint-Martin."
-    },
-    {
-      "author": "Emil",
-      "published": true,
       "slug": "newsite",
       "title": "Nuovo sito web",
       "date": "2026-11-15",
@@ -34,6 +22,18 @@
       "cover": "/assets/img/news/nuova-sede.jpg",
       "cover_alt": "Nuova sede",
       "body": "**Sabato 21 novembre 2026, dalle 9:30 alle 17 circa**, la nostra scuola di tornitura apre le porte per una giornata dedicata alla condivisione e alla passione per il legno.\n\nL’invito è rivolto **a tutti, soci e non soci**: a chi già pratica la tornitura, a chi vuole avvicinarsi e a chi è semplicemente curioso di conoscere la scuola.\n\nNon ci sarà un programma prestabilito: il tema sarà libero e ciascuno potrà proporre un argomento, portare un’idea o fare domande da approfondire insieme durante la giornata.\n\nUn’occasione per incontrarsi, scambiarsi esperienze e trascorrere qualche ora insieme attorno al tornio.\n\n**Dove:** Via Castello 12, 11026 Pont-Saint-Martin (AO).\n\n**Vi aspettiamo numerosi!**"
+    },
+    {
+      "author": "Emil",
+      "published": true,
+      "slug": "mercatino-di-natale-2026",
+      "title": "Tornitura e solidarietà al Mercatino di Natale di Pont-Saint-Martin",
+      "date": "2026-12-08",
+      "category": "Evento",
+      "summary": "Domenica 13 dicembre 2026, un’occasione per osservare da vicino la lavorazione del legno, incontrare i nostri soci e sostenere una realtà del territorio.",
+      "cover": "/assets/img/news/mercatino-natale-2026.jpg",
+      "cover_alt": "Locandina mercatino di natale, Pont Saint Martin 13 Dicembre 2026",
+      "body": "Domenica **13 dicembre 2026** parteciperemo al Mercatino di Natale di Pont-Saint-Martin, organizzato dal Comune e dalla Pro Loco.\n\nCi troverete in **via Emile Chanoux, nello spazio antistante la ferramenta Preti**, dove allestiremo due piccoli torni per realizzare dal vivo gadget in legno, disponibili a fronte di un’offerta a favore dei **Volontari del Soccorso Mont Rose**.\n\nUn’occasione per osservare da vicino la lavorazione del legno, incontrare i nostri soci e sostenere una realtà del territorio.\n\n**Saremo presenti fino alle 17:00. Venite a trovarci!**"
     }
   ]
 }
