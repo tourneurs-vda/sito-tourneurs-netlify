@@ -684,3 +684,25 @@ footer{padding:0 0 56px;color:var(--muted)}
   text-underline-offset:4px;
 }
 .footer-links a:hover{color:#fff;opacity:1}
+
+
+/* Immagini nel corpo delle News. Le copertine non sono interessate. */
+.article-content .news-body-figure {
+  margin: clamp(18px, 4vw, 32px) 0;
+}
+.article-content .news-body-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 14px;
+}
+.article-content .news-body-figure figcaption {
+  max-width: 65ch;
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: center;
+}

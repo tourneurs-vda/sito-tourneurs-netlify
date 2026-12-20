@@ -97,4 +97,5 @@ content:
             options:
               format: markdown
               switcher: false
-              media: false
+              extensions: [jpg, jpeg, png, webp, gif, avif]
+              rename: safe

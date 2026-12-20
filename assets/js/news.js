@@ -171,16 +171,73 @@
     if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
   };
 
+  // Pages CMS stores inserted images as standalone Markdown lines.
+  const markdownImage = line => line.trim().match(/^!\[([^\]\n]*)\]\(\s*(?:<([^>\r\n]+)>|([^\s()]+))(?:[ \t]+(?:"([^"\r\n]*)"|'([^'\r\n]*)'))?\s*\)$/);
+
+  const safeBodyImage = value => {
+    const raw = String(value || '').trim();
+    if (!/^\/?assets\/img\/(?:[a-z0-9._+% -]+\/)*[a-z0-9._+% -]+\.(?:jpe?g|png|webp|gif|avif)$/i.test(raw)) return '';
+    const parts = raw.replace(/^\//, '').split('/');
+    try {
+      const decoded = parts.map(segment => decodeURIComponent(segment));
+      if (decoded.some(segment => !segment || segment === '.' || segment === '..' || /[\\/:?#%\u0000-\u001f\u007f]/.test(segment))) return '';
+      return decoded.map(segment => encodeURIComponent(segment)).join('/');
+    } catch {
+      return '';
+    }
+  };
+
+  const makeBodyFigure = (match, caption) => {
+    const src = safeBodyImage(match[2] || match[3]);
+    if (!src) return null;
+    const figure = document.createElement('figure');
+    figure.className = 'news-body-figure';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = match[1];
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    figure.append(img);
+    if (caption) {
+      const label = document.createElement('figcaption');
+      // Treat the caption as text, never as HTML.
+      label.textContent = caption;
+      figure.append(label);
+    }
+    return figure;
+  };
+
   const renderMarkdown = (container, markdown) => {
     const lines = String(markdown || '').replace(/\r/g, '').split('\n');
     const fragment = document.createDocumentFragment();
-    const startsBlock = line => /^(#{2,3}|[-*]|\d+\.)\s+/.test(line.trim());
+    const startsBlock = line => /^(#{2,3}|[-*]|\d+\.)\s+/.test(line.trim()) || Boolean(markdownImage(line));
     let index = 0;
 
     while (index < lines.length) {
       const line = lines[index].trim();
       if (!line) {
         index += 1;
+        continue;
+      }
+
+      const photo = markdownImage(line);
+      if (photo) {
+        let next = index + 1;
+        while (next < lines.length && !lines[next].trim()) next += 1;
+        const captionLine = next < lines.length ? lines[next].trim().match(/^Didascalia:\s*(.+)$/i) : null;
+        const title = photo[4] || photo[5] || '';
+        const figure = makeBodyFigure(photo, captionLine ? captionLine[1].trim() : title);
+        if (figure) {
+          fragment.append(figure);
+          index = captionLine ? next + 1 : index + 1;
+        } else {
+          if (photo[1]) {
+            const alt = document.createElement('p');
+            alt.textContent = photo[1];
+            fragment.append(alt);
+          }
+          index += 1;
+        }
         continue;
       }
 
